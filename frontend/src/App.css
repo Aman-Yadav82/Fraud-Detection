@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --theme-black: #050505;
+  --theme-surface: #121212;
+  --theme-raised: #181818;
+  --theme-lime: #a3e635;
+  --theme-white: #ffffff;
+}
+
+body {
+  @apply antialiased;
+  background: var(--theme-black);
+  color: var(--theme-white);
+}
+
+.theme-shell {
+  min-height: 100vh;
+  background-color: var(--theme-black);
+  color: var(--theme-white);
+}
+
+.dashboard-shell {
+  --theme-surface: #171c17;
+  --theme-raised: #20271e;
+  --dashboard-canvas: #0d110d;
+  --dashboard-table-header: #1c221b;
+  background-color: var(--theme-black);
+}
+
+.dashboard-main {
+  background-color: var(--dashboard-canvas);
+  background-image:
+    linear-gradient(rgb(163 230 53 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(163 230 53 / 4%) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.auth-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(
+      circle at 22% 40%,
+      transparent 0 135px,
+      rgb(163 230 53 / 22%) 136px 137px,
+      transparent 138px 195px,
+      rgb(163 230 53 / 12%) 196px 197px,
+      transparent 198px
+    ),
+    radial-gradient(ellipse at 18% 42%, rgb(163 230 53 / 16%), transparent 38%),
+    radial-gradient(ellipse at 82% 74%, rgb(163 230 53 / 10%), transparent 36%),
+    linear-gradient(rgb(163 230 53 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(163 230 53 / 5%) 1px, transparent 1px);
+  background-size: auto, auto, auto, 64px 64px, 64px 64px;
+}
+
+.auth-shell::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: var(--cursor-glow-opacity, 0);
+  background: radial-gradient(
+    circle 190px at var(--cursor-position, -1000px -1000px),
+    rgb(163 230 53 / 18%),
+    transparent 72%
+  );
+  transition: opacity 180ms ease;
+}
+
+.theme-shell [class*="text-gray-"],
+.theme-shell [class*="text-slate-"],
+.theme-shell [class*="text-zinc-"],
+.theme-shell [class*="text-neutral-"],
+.theme-shell [class*="text-blue-"],
+.theme-shell [class*="text-indigo-"],
+.theme-shell [class*="text-purple-"],
+.theme-shell [class*="text-violet-"],
+.theme-shell [class*="text-cyan-"],
+.theme-shell [class*="text-teal-"],
+.theme-shell [class*="text-green-"],
+.theme-shell [class*="text-emerald-"],
+.theme-shell [class*="text-lime-"],
+.theme-shell [class*="text-yellow-"],
+.theme-shell [class*="text-amber-"],
+.theme-shell [class*="text-orange-"],
+.theme-shell [class*="text-red-"],
+.theme-shell [class*="text-rose-"] {
+  color: var(--theme-white) !important;
+}
+
+.dashboard-shell [class*="text-emerald-"],
+.dashboard-shell [class*="text-green-"] {
+  color: var(--theme-lime) !important;
+}
+
+.dashboard-shell .dashboard-metric-value {
+  color: var(--theme-lime) !important;
+}
+
+.theme-shell .bg-white,
+.theme-shell .bg-gray-50,
+.theme-shell .bg-gray-100,
+.theme-shell .bg-slate-900,
+.theme-shell .bg-blue-50,
+.theme-shell .bg-blue-100,
+.theme-shell .bg-indigo-50,
+.theme-shell .bg-emerald-50,
+.theme-shell .bg-emerald-100,
+.theme-shell .bg-amber-50,
+.theme-shell .bg-amber-100,
+.theme-shell .bg-red-50,
+.theme-shell .bg-rose-50,
+.theme-shell .bg-rose-100 {
+  background-color: var(--theme-surface) !important;
+}
+
+.dashboard-shell .bg-gray-50,
+.dashboard-shell [class*="bg-gray-50/"] {
+  background-color: var(--dashboard-table-header) !important;
+}
+
+.dashboard-shell .bg-gray-100 {
+  background-color: var(--theme-raised) !important;
+}
+
+.dashboard-shell .bg-blue-50,
+.dashboard-shell .bg-blue-100,
+.dashboard-shell .bg-indigo-50,
+.dashboard-shell .bg-emerald-50,
+.dashboard-shell .bg-emerald-100,
+.dashboard-shell .bg-green-50,
+.dashboard-shell [class*="bg-blue-50/"],
+.dashboard-shell [class*="bg-blue-100/"],
+.dashboard-shell [class*="bg-indigo-50/"],
+.dashboard-shell [class*="bg-emerald-50/"],
+.dashboard-shell [class*="bg-green-50/"] {
+  background-color: rgb(163 230 53 / 12%) !important;
+}
+
+.dashboard-shell .bg-amber-50,
+.dashboard-shell .bg-amber-100,
+.dashboard-shell [class*="bg-amber-50/"],
+.dashboard-shell [class*="bg-amber-100/"] {
+  background-color: rgb(245 158 11 / 14%) !important;
+}
+
+.dashboard-shell .bg-red-50,
+.dashboard-shell .bg-rose-50,
+.dashboard-shell .bg-rose-100,
+.dashboard-shell [class*="bg-red-50/"],
+.dashboard-shell [class*="bg-rose-50/"],
+.dashboard-shell [class*="bg-rose-100/"] {
+  background-color: rgb(244 63 94 / 14%) !important;
+}
+
+.theme-shell .bg-blue-600,
+.theme-shell .bg-blue-700,
+.theme-shell .bg-emerald-500,
+.theme-shell .bg-emerald-600,
+.theme-shell .bg-emerald-700,
+.theme-shell .bg-amber-500,
+.theme-shell .bg-amber-600,
+.theme-shell .bg-amber-700,
+.theme-shell .bg-rose-500,
+.theme-shell .bg-rose-600,
+.theme-shell .bg-rose-700,
+.theme-shell [class*="hover:bg-"]:hover {
+  background-color: var(--theme-raised) !important;
+}
+
+.theme-shell button.bg-blue-600,
+.theme-shell button.bg-blue-700,
+.theme-shell button.bg-emerald-500,
+.theme-shell button.bg-emerald-600,
+.theme-shell button.bg-amber-600,
+.theme-shell button.bg-rose-600 {
+  border-color: var(--theme-lime) !important;
+}
+
+.dashboard-shell button.bg-blue-600 {
+  border: 1px solid rgb(163 230 53 / 42%);
+  background-color: rgb(163 230 53 / 14%) !important;
+  color: var(--theme-white) !important;
+}
+
+.theme-shell [class*="border-gray-"],
+.theme-shell [class*="border-slate-"],
+.theme-shell [class*="border-zinc-"],
+.theme-shell [class*="border-neutral-"] {
+  border-color: rgb(255 255 255 / 16%) !important;
+}
+
+.dashboard-shell [class*="border-blue-"],
+.dashboard-shell [class*="border-indigo-"] {
+  border-color: rgb(163 230 53 / 28%) !important;
+}
+
+.theme-shell input,
+.theme-shell select,
+.theme-shell textarea {
+  color: var(--theme-white);
+  color-scheme: dark;
+}
+
+.theme-shell input::placeholder,
+.theme-shell textarea::placeholder {
+  color: rgb(255 255 255 / 60%);
+}
+
+.theme-shell .brand-mark {
+  color: var(--theme-lime) !important;
+}
+
+.theme-shell .recharts-text {
+  fill: var(--theme-white) !important;
+}
+
+.theme-shell .recharts-cartesian-grid line {
+  stroke: rgb(255 255 255 / 14%) !important;
+}
+
+.theme-shell .recharts-default-tooltip {
+  border-color: rgb(255 255 255 / 18%) !important;
+  background-color: var(--theme-raised) !important;
+  color: var(--theme-white) !important;
+}
+
+.dashboard-sidebar {
+  width: 18rem;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dashboard-sidebar.is-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.dashboard-sidebar.is-closed {
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-sidebar {
+    transition: width 240ms ease;
+  }
+
+  .dashboard-sidebar.is-open {
+    transform: none;
+    width: 18rem;
+  }
+
+  .dashboard-sidebar.is-closed {
+    transform: none;
+    width: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar {
+    transition: none;
+  }
+
+  .auth-shell::after {
+    transition: none;
+  }
+}
