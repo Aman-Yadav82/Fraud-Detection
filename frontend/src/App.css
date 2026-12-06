@@ -29,6 +29,59 @@ body {
   background-color: var(--theme-black);
 }
 
+.risk-shield-indicator {
+  position: relative;
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--theme-lime);
+  box-shadow: 0 0 6px 1px rgb(163 230 53 / 75%);
+  animation: risk-shield-blink 1.2s ease-in-out infinite;
+}
+
+.risk-shield-indicator::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgb(163 230 53 / 55%);
+  border-radius: 50%;
+  content: "";
+  animation: risk-shield-ripple 1.2s ease-out infinite;
+}
+
+@keyframes risk-shield-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+    box-shadow: 0 0 2px rgb(163 230 53 / 45%);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px 4px rgb(163 230 53 / 85%);
+  }
+}
+
+@keyframes risk-shield-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .risk-shield-indicator,
+  .risk-shield-indicator::after {
+    animation: none;
+  }
+}
+
 .dashboard-main {
   background-color: var(--dashboard-canvas);
   background-image:

@@ -174,7 +174,7 @@ export default function CustomerDashboard() {
           </p>
         </div>
         <div className="bg-white border border-gray-200 rounded-xl px-4 py-2.5 shadow-sm flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="risk-shield-indicator" aria-hidden="true" />
           <span className="text-xs font-semibold text-gray-600 tracking-wide uppercase">
             Risk Shield Active
           </span>
